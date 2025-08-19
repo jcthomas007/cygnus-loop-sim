@@ -1,0 +1,10 @@
+venv/
+cache/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+*.log
+*.backup
+test_frontend.html

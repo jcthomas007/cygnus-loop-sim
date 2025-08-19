@@ -1,0 +1,390 @@
+/**
+ * Cygnus Loop 3D Simulation - CSS Styles
+ * Optimized for space-themed UI with good readability
+ */
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Loading Screen */
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #001122 0%, #000000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    flex-direction: column;
+}
+
+#loading h2 {
+    color: #4CAF50;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+#loading-status {
+    color: #888;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* WebGL Container */
+#webgl-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#webgl-container:active {
+    cursor: grabbing;
+}
+
+/* Control Panels */
+.control-panel {
+    position: fixed;
+    background: rgba(0, 15, 30, 0.9);
+    border: 1px solid rgba(100, 150, 200, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.control-panel:hover {
+    border-color: rgba(100, 150, 200, 0.5);
+}
+
+/* Time Controls */
+#time-controls {
+    bottom: 20px;
+    left: 20px;
+    width: 420px;
+}
+
+/* Camera Controls */
+#camera-controls {
+    top: 20px;
+    right: 20px;
+    width: 180px;
+}
+
+/* Info Panel */
+#info-panel {
+    top: 20px;
+    left: 20px;
+    width: 240px;
+}
+
+/* Performance Panel */
+#performance-panel {
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+}
+
+/* Control Groups */
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #87CEEB;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(135deg, #1a2332 0%, #0f1419 100%);
+    border: 1px solid #3a4a5c;
+    color: #e0e0e0;
+    padding: 6px 12px;
+    margin: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 11px;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2a3442 0%, #1f2529 100%);
+    border-color: #4a5a6c;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+button:active {
+    background: linear-gradient(135deg, #0a1419 0%, #051012 100%);
+    transform: translateY(0);
+}
+
+button.active {
+    background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+    border-color: #0088ff;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0, 136, 255, 0.3);
+}
+
+button.toggle.active {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+    border-color: #66BB6A;
+}
+
+/* Time Control Buttons */
+#time-controls button {
+    min-width: 35px;
+    font-size: 14px;
+}
+
+/* Sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: linear-gradient(to right, #2a3a4a 0%, #1a2a3a 100%);
+    border-radius: 2px;
+    outline: none;
+    border: 1px solid #3a4a5a;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Slider Containers */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 3px;
+}
+
+.slider-container span {
+    font-size: 10px;
+    color: #888;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* Value Displays */
+.value-display,
+#time-display,
+#speed-display,
+#star-count-value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* Info Panel Styling */
+#info-panel div {
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#info-panel span {
+    font-family: 'Courier New', monospace;
+    color: #87CEEB;
+}
+
+/* Performance Panel */
+#performance-panel div {
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#fps-display {
+    font-family: 'Courier New', monospace;
+    color: #4CAF50;
+}
+
+/* Quality Buttons */
+#performance-panel .control-group button {
+    width: 55px;
+    margin: 1px;
+}
+
+/* Error Messages */
+.error-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(139, 0, 0, 0.9);
+    border: 2px solid #ff4444;
+    padding: 20px;
+    border-radius: 8px;
+    color: #fff;
+    max-width: 400px;
+    text-align: center;
+    z-index: 2000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .control-panel {
+        font-size: 11px;
+        padding: 8px;
+    }
+    
+    #time-controls {
+        width: 350px;
+    }
+    
+    #camera-controls,
+    #performance-panel {
+        width: 160px;
+    }
+    
+    #info-panel {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .control-panel {
+        font-size: 10px;
+        padding: 6px;
+    }
+    
+    #time-controls {
+        bottom: 10px;
+        left: 10px;
+        width: 300px;
+    }
+    
+    #camera-controls {
+        top: 10px;
+        right: 10px;
+        width: 140px;
+    }
+    
+    #info-panel {
+        top: 10px;
+        left: 10px;
+        width: 180px;
+    }
+    
+    #performance-panel {
+        bottom: 10px;
+        right: 10px;
+        width: 160px;
+    }
+    
+    button {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+}
+
+/* Accessibility */
+button:focus {
+    outline: 2px solid #87CEEB;
+    outline-offset: 2px;
+}
+
+input[type="range"]:focus {
+    outline: 2px solid #87CEEB;
+    outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.control-panel {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+#loading-status {
+    animation: pulse 2s infinite;
+}
+
+/* Tooltip Styles (for future use) */
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 1000;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}

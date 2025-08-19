@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cygnus Loop 3D Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div>
+            <h2>Loading Cygnus Loop Simulation...</h2>
+            <p id="loading-status">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- WebGL Container -->
+    <div id="webgl-container"></div>
+
+    <!-- Time Controls -->
+    <div id="time-controls" class="control-panel">
+        <div class="control-group">
+            <label>Time Navigation</label>
+            <div style="text-align: center; margin-bottom: 10px;">
+                <button id="btn-rewind">&lt;&lt;</button>
+                <button id="btn-backward">&lt;</button>
+                <button id="btn-play-pause">⏸</button>
+                <button id="btn-forward">&gt;</button>
+                <button id="btn-fast-forward">&gt;&gt;</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>Time: <span id="time-display">0 years</span></label>
+            <div class="slider-container">
+                <span>-8k</span>
+                <input type="range" id="time-slider" min="-8000" max="5000" value="0" step="10">
+                <span>+5k</span>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>Speed: <span id="speed-display">1.0x</span></label>
+            <div class="slider-container">
+                <span>0.1x</span>
+                <input type="range" id="speed-slider" min="0.1" max="10" value="1" step="0.1">
+                <span>10x</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Controls -->
+    <div id="camera-controls" class="control-panel">
+        <div class="control-group">
+            <label>Camera Position</label>
+            <button id="btn-earth">Earth View</button>
+            <button id="btn-closeup">Close-up</button>
+            <button id="btn-inside">Inside Loop</button>
+            <button id="btn-overview">Overview</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Camera Reset</label>
+            <button id="btn-reset-camera">Reset View</button>
+            <button id="btn-auto-rotate" class="toggle">Auto Rotate</button>
+        </div>
+    </div>
+
+    <!-- Information Panel -->
+    <div id="info-panel" class="control-panel">
+        <div class="control-group">
+            <label>Cygnus Loop Status</label>
+            <div>Age: <span id="loop-age">~10,000 years</span></div>
+            <div>Radius: <span id="loop-radius">35 ly</span></div>
+            <div>Angular Size: <span id="loop-angular">3.2°</span></div>
+            <div>Expansion: <span id="loop-velocity">100 km/s</span></div>
+        </div>
+        
+        <div class="control-group">
+            <label>Camera Info</label>
+            <div>Distance: <span id="camera-distance">2600 ly</span></div>
+            <div>Position: <span id="camera-position">RA/Dec</span></div>
+        </div>
+    </div>
+
+    <!-- Performance Controls -->
+    <div id="performance-panel" class="control-panel">
+        <div class="control-group">
+            <label>Performance</label>
+            <div>FPS: <span id="fps-display">--</span></div>
+            <div>Stars: <span id="star-count-display">5000</span></div>
+        </div>
+        
+        <div class="control-group">
+            <label>Quality Settings</label>
+            <button id="btn-quality-low">Low</button>
+            <button id="btn-quality-medium" class="active">Medium</button>
+            <button id="btn-quality-high">High</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Star Count: <span id="star-count-value">5000</span></label>
+            <input type="range" id="star-count-slider" min="1000" max="15000" value="5000" step="500">
+        </div>
+    </div>
+
+    <!-- Error Display -->
+    <div id="error-container" style="display: none;"></div>
+
+    <!-- Configuration Data -->
+    <script>
+        window.SIMULATION_CONFIG = {{ simulation_config|tojson }};
+        window.DATA_CONFIG = {{ data_config|tojson }};
+    </script>
+
+    <!-- Three.js Library -->
+    <script src="{{ url_for('static', filename='js/three.min.js') }}"></script>
+    
+    <!-- Application Scripts -->
+    <script src="{{ url_for('static', filename='js/controls.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+    
+    <script>
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Check WebGL support
+                if (!window.WebGLRenderingContext) {
+                    throw new Error('WebGL is not supported by your browser');
+                }
+                
+                // Initialize the simulation
+                const simulation = new CygnusLoopSimulation();
+                simulation.init();
+                
+                // Hide loading screen
+                document.getElementById('loading').style.display = 'none';
+                
+            } catch (error) {
+                console.error('Failed to initialize simulation:', error);
+                document.getElementById('loading-status').textContent = 'Error: ' + error.message;
+                
+                // Show error message
+                const errorContainer = document.getElementById('error-container');
+                errorContainer.innerHTML = `
+                    <div class="error-message">
+                        <strong>Simulation Failed to Load</strong><br>
+                        ${error.message}<br>
+                        Please check browser compatibility and try refreshing the page.
+                    </div>
+                `;
+                errorContainer.style.display = 'block';
+            }
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.simulation) {
+                window.simulation.handleResize();
+            }
+        });
+        
+        // Handle visibility change (pause when tab not visible)
+        document.addEventListener('visibilitychange', function() {
+            if (window.simulation) {
+                if (document.hidden) {
+                    window.simulation.pause();
+                } else {
+                    window.simulation.resume();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
